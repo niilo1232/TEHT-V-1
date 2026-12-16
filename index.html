@@ -104,14 +104,17 @@
 
     <a-marker preset="hiro">
 
+      <!-- 3D-MALLI -->
       <a-entity
         id="model"
         gltf-model="#avocadoModel"
-        position="0 0.1 0"
+        visible="true"
+        position="0 0.3 0"
         rotation="0 0 0"
-        scale="0.5 0.5 0.5">
+        scale="2 2 2">
       </a-entity>
 
+      <!-- HOTSPOT 1 -->
       <a-sphere
         class="hotspot"
         position="0 0.65 0"
@@ -121,6 +124,7 @@
         <a-text value="1" align="center" position="0 0 0.1" color="#ffffff"></a-text>
       </a-sphere>
 
+      <!-- HOTSPOT 2 -->
       <a-sphere
         class="hotspot"
         position="0.3 0.4 0"
@@ -130,6 +134,7 @@
         <a-text value="2" align="center" position="0 0 0.1" color="#ffffff"></a-text>
       </a-sphere>
 
+      <!-- HOTSPOT 3 -->
       <a-sphere
         class="hotspot"
         position="0 0.35 0.3"
@@ -141,6 +146,7 @@
 
     </a-marker>
 
+    <!-- KAMERAN TÄHTÄIN -->
     <a-entity camera>
       <a-entity
         cursor="fuse: true; fuseTimeout: 1000"
