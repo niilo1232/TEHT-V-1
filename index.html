@@ -85,7 +85,7 @@
   <div id="panel">
     <h2 id="info-title">Avokadon esittely</h2>
     <p id="info-text">
-      Napauta jotakin kolmesta värillisestä pisteestä saadaksesi lisätietoa.
+      Kohdista valkoinen tähtäin värilliseen pisteeseen ja odota sekunti.
     </p>
   </div>
 
@@ -110,59 +110,43 @@
         position="0 0.1 0"
         rotation="0 0 0"
         scale="0.5 0.5 0.5">
-
       </a-entity>
 
-      <!-- HOTSPOT 1 -->
       <a-sphere
         class="hotspot"
         position="0 0.65 0"
         radius="0.07"
         material="color: #ff453a; emissive: #ff453a"
         hotspot-info="title: Avokadon kuori; description: Avokadon kuori suojaa hedelman sisalla olevaa pehmeaa hedelmalihaa. Kuoren vari muuttuu lajikkeen ja kypsyyden mukaan.">
-
-        <a-text value="1"
-          align="center"
-          position="0 0 0.1"
-          color="#ffffff">
-        </a-text>
+        <a-text value="1" align="center" position="0 0 0.1" color="#ffffff"></a-text>
       </a-sphere>
 
-      <!-- HOTSPOT 2 -->
       <a-sphere
         class="hotspot"
         position="0.3 0.4 0"
         radius="0.07"
         material="color: #34c759; emissive: #34c759"
         hotspot-info="title: Hedelmalihа; description: Avokadon vihrea hedelmaliha sisaltaa pehmeita rasvoja, kuitua ja useita ravintoaineita.">
-
-        <a-text value="2"
-          align="center"
-          position="0 0 0.1"
-          color="#ffffff">
-        </a-text>
+        <a-text value="2" align="center" position="0 0 0.1" color="#ffffff"></a-text>
       </a-sphere>
 
-      <!-- HOTSPOT 3 -->
       <a-sphere
         class="hotspot"
         position="0 0.35 0.3"
         radius="0.07"
         material="color: #0a84ff; emissive: #0a84ff"
         hotspot-info="title: Kivi; description: Avokadon suuri kivi sijaitsee hedelman keskella. Se sisaltaa siemenen, josta uusi avokadokasvi voi kasvaa.">
-
-        <a-text value="3"
-          align="center"
-          position="0 0 0.1"
-          color="#ffffff">
-        </a-text>
+        <a-text value="3" align="center" position="0 0 0.1" color="#ffffff"></a-text>
       </a-sphere>
 
     </a-marker>
 
     <a-entity camera>
       <a-entity
-        cursor="rayOrigin: entity; fuse: false"
+        cursor="fuse: true; fuseTimeout: 1000"
+        position="0 0 -1"
+        geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.018"
+        material="color: white; shader: flat"
         raycaster="objects: .hotspot; far: 100">
       </a-entity>
     </a-entity>
@@ -174,7 +158,7 @@
 
     model.addEventListener('model-loaded', () => {
       document.querySelector('#hint').textContent =
-        '3D-malli ladattu! Napauta värillisiä pisteitä.';
+        '3D-malli ladattu! Tähtää pisteeseen ja odota sekunti.';
     });
 
     model.addEventListener('model-error', () => {
