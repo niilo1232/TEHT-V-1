@@ -102,71 +102,77 @@
       </a-asset-item>
     </a-assets>
 
-    <!-- HIRO-MERKKI -->
-    <a-marker id="hiro-marker" preset="hiro"></a-marker>
+    <!-- HIRO-MERKKI JA SEN SISÄLLÄ OLEVA MALLI -->
+    <a-marker
+      id="hiro-marker"
+      preset="hiro">
 
-    <!-- SISÄLTÖ SÄILYY MERKIN SIJAINTIPAIKASSA -->
-    <a-entity id="persistent-content" visible="false">
+      <a-entity id="persistent-content">
 
-      <a-entity
-        id="model"
-        gltf-model="#avocadoModel"
-        position="0 0.3 0"
-        rotation="0 0 0"
-        scale="2 2 2">
+        <!-- AVOKADO -->
+        <a-entity
+          id="model"
+          gltf-model="#avocadoModel"
+          position="0 0.3 0"
+          rotation="0 0 0"
+          scale="2 2 2">
+        </a-entity>
+
+        <!-- HOTSPOT 1 -->
+        <a-sphere
+          class="hotspot"
+          position="-0.13 0.57 0.02"
+          radius="0.035"
+          material="color: #ff453a; emissive: #ff453a"
+          hotspot-info="title: Avokadon kuori; description: Avokadon kuori suojaa hedelman sisalla olevaa pehmeaa hedelmalihaa. Kuoren vari muuttuu lajikkeen ja kypsyyden mukaan.">
+
+          <a-text
+            value="1"
+            align="center"
+            position="0 0 0.045"
+            scale="0.5 0.5 0.5"
+            color="#ffffff">
+          </a-text>
+        </a-sphere>
+
+        <!-- HOTSPOT 2 -->
+        <a-sphere
+          class="hotspot"
+          position="0.13 0.57 0.02"
+          radius="0.035"
+          material="color: #34c759; emissive: #34c759"
+          hotspot-info="title: Hedelmäliha; description: Avokadon vihrea hedelmaliha sisaltaa pehmeita rasvoja, kuitua ja useita ravintoaineita.">
+
+          <a-text
+            value="2"
+            align="center"
+            position="0 0 0.045"
+            scale="0.5 0.5 0.5"
+            color="#ffffff">
+          </a-text>
+        </a-sphere>
+
+        <!-- HOTSPOT 3 -->
+        <a-sphere
+          class="hotspot"
+          position="0 0.40 0.13"
+          radius="0.035"
+          material="color: #0a84ff; emissive: #0a84ff"
+          hotspot-info="title: Kivi; description: Avokadon suuri kivi sijaitsee hedelman keskella. Se sisaltaa siemenen, josta uusi avokadokasvi voi kasvaa.">
+
+          <a-text
+            value="3"
+            align="center"
+            position="0 0 0.045"
+            scale="0.5 0.5 0.5"
+            color="#ffffff">
+          </a-text>
+        </a-sphere>
+
       </a-entity>
+    </a-marker>
 
-      <!-- HOTSPOT 1 -->
-      <a-sphere
-        class="hotspot"
-        position="-0.13 0.57 0.02"
-        radius="0.035"
-        material="color: #ff453a; emissive: #ff453a"
-        hotspot-info="title: Avokadon kuori; description: Avokadon kuori suojaa hedelman sisalla olevaa pehmeaa hedelmalihaa. Kuoren vari muuttuu lajikkeen ja kypsyyden mukaan.">
-        <a-text
-          value="1"
-          align="center"
-          position="0 0 0.045"
-          scale="0.5 0.5 0.5"
-          color="#ffffff">
-        </a-text>
-      </a-sphere>
-
-      <!-- HOTSPOT 2 -->
-      <a-sphere
-        class="hotspot"
-        position="0.13 0.57 0.02"
-        radius="0.035"
-        material="color: #34c759; emissive: #34c759"
-        hotspot-info="title: Hedelmäliha; description: Avokadon vihrea hedelmaliha sisaltaa pehmeita rasvoja, kuitua ja useita ravintoaineita.">
-        <a-text
-          value="2"
-          align="center"
-          position="0 0 0.045"
-          scale="0.5 0.5 0.5"
-          color="#ffffff">
-        </a-text>
-      </a-sphere>
-
-      <!-- HOTSPOT 3 -->
-      <a-sphere
-        class="hotspot"
-        position="0 0.40 0.13"
-        radius="0.035"
-        material="color: #0a84ff; emissive: #0a84ff"
-        hotspot-info="title: Kivi; description: Avokadon suuri kivi sijaitsee hedelman keskella. Se sisaltaa siemenen, josta uusi avokadokasvi voi kasvaa.">
-        <a-text
-          value="3"
-          align="center"
-          position="0 0 0.045"
-          scale="0.5 0.5 0.5"
-          color="#ffffff">
-        </a-text>
-      </a-sphere>
-
-    </a-entity>
-
-    <!-- VAPAA KAMERA JA KAMERAN MUKANA LIIKKUVA OSOITIN -->
+    <!-- VAPAA KAMERA JA OSOITIN -->
     <a-entity camera>
       <a-entity
         id="gaze-cursor"
@@ -182,49 +188,22 @@
 
   <script>
     const marker = document.querySelector('#hiro-marker');
-    const content = document.querySelector('#persistent-content');
     const model = document.querySelector('#model');
     const hint = document.querySelector('#hint');
 
-    let markerFoundOnce = false;
-
     marker.addEventListener('markerFound', () => {
-      if (markerFoundOnce) return;
-
-      // Päivitetään merkin todellinen maailmansijainti.
-      marker.object3D.updateMatrixWorld(true);
-
-      // Kopioidaan merkin maailmansijainti sisällölle.
-      // Sisältö ei jää marker-elementin lapseksi.
-      content.object3D.position.copy(
-        marker.object3D.getWorldPosition(new THREE.Vector3())
-      );
-
-      content.object3D.quaternion.copy(
-        marker.object3D.getWorldQuaternion(new THREE.Quaternion())
-      );
-
-      content.object3D.scale.copy(
-        marker.object3D.getWorldScale(new THREE.Vector3())
-      );
-
-      content.object3D.updateMatrix();
-      content.object3D.updateMatrixWorld(true);
-
-      // Näytetään sisältö pysyvästi myös merkin kadotessa.
-      content.setAttribute('visible', true);
-
-      markerFoundOnce = true;
-
       hint.textContent =
         'Avokado näkyy! Tähtää valkoisella renkaalla pisteisiin.';
     });
 
+    marker.addEventListener('markerLost', () => {
+      hint.textContent =
+        'Etsi HIRO-merkki uudelleen.';
+    });
+
     model.addEventListener('model-loaded', () => {
-      if (!markerFoundOnce) {
-        hint.textContent =
-          '3D-malli ladattu! Odota HIRO-merkin tunnistusta.';
-      }
+      hint.textContent =
+        '3D-malli ladattu! Kohdista kamera HIRO-merkkiin.';
     });
 
     model.addEventListener('model-error', () => {
@@ -235,3 +214,4 @@
 
 </body>
 </html>
+
