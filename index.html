@@ -28,6 +28,7 @@
       border-radius: 14px;
       color: white;
       background: rgba(15, 23, 42, .92);
+      pointer-events: none;
     }
 
     #panel h2 {
@@ -53,6 +54,12 @@
       border-radius: 10px;
       padding: 10px;
       font-size: 14px;
+      pointer-events: none;
+    }
+
+    a-scene {
+      position: fixed;
+      inset: 0;
     }
   </style>
 
@@ -78,14 +85,12 @@
 
 <body>
 
-  <div id="hint">
-    Kohdista kamera HIRO-merkkiin.
-  </div>
+  <div id="hint">Kohdista kamera HIRO-merkkiin.</div>
 
   <div id="panel">
     <h2 id="info-title">Avokadon esittely</h2>
     <p id="info-text">
-      Kohdista tähtäin värilliseen pisteeseen ja odota sekunti.
+      Liikuta osoitinta värillisen pisteen päälle ja napauta pistettä.
     </p>
   </div>
 
@@ -102,16 +107,13 @@
       </a-asset-item>
     </a-assets>
 
-    <!-- HIRO-MERKKI -->
-    <a-marker id="hiro-marker" preset="hiro">
-    </a-marker>
+    <a-marker id="hiro-marker" preset="hiro"></a-marker>
 
-    <!-- KAMERAAN KIINNITETTY SISÄLTÖ -->
     <a-entity camera>
 
       <a-entity id="persistent-content" visible="false">
 
-        <!-- 3D-MALLI -->
+        <!-- AVOKADO -->
         <a-entity
           id="model"
           gltf-model="#avocadoModel"
@@ -123,15 +125,13 @@
         <!-- HOTSPOT 1 -->
         <a-sphere
           class="hotspot"
-          position="-0.045 0.56 0.02"
-          radius="0.025"
+          position="-0.13 0.57 0.02"
+          radius="0.035"
           material="color: #ff453a; emissive: #ff453a"
           hotspot-info="title: Avokadon kuori; description: Avokadon kuori suojaa hedelman sisalla olevaa pehmeaa hedelmalihaa. Kuoren vari muuttuu lajikkeen ja kypsyyden mukaan.">
-          <a-text
-            value="1"
-            align="center"
-            position="0 0 0.035"
-            scale="0.4 0.4 0.4"
+          <a-text value="1" align="center"
+            position="0 0 0.045"
+            scale="0.5 0.5 0.5"
             color="#ffffff">
           </a-text>
         </a-sphere>
@@ -139,15 +139,13 @@
         <!-- HOTSPOT 2 -->
         <a-sphere
           class="hotspot"
-          position="0.045 0.56 0.02"
-          radius="0.025"
+          position="0.13 0.57 0.02"
+          radius="0.035"
           material="color: #34c759; emissive: #34c759"
           hotspot-info="title: Hedelmalihа; description: Avokadon vihrea hedelmaliha sisaltaa pehmeita rasvoja, kuitua ja useita ravintoaineita.">
-          <a-text
-            value="2"
-            align="center"
-            position="0 0 0.035"
-            scale="0.4 0.4 0.4"
+          <a-text value="2" align="center"
+            position="0 0 0.045"
+            scale="0.5 0.5 0.5"
             color="#ffffff">
           </a-text>
         </a-sphere>
@@ -155,27 +153,22 @@
         <!-- HOTSPOT 3 -->
         <a-sphere
           class="hotspot"
-          position="0 0.49 0.045"
-          radius="0.025"
+          position="0 0.40 0.13"
+          radius="0.035"
           material="color: #0a84ff; emissive: #0a84ff"
           hotspot-info="title: Kivi; description: Avokadon suuri kivi sijaitsee hedelman keskella. Se sisaltaa siemenen, josta uusi avokadokasvi voi kasvaa.">
-          <a-text
-            value="3"
-            align="center"
-            position="0 0 0.035"
-            scale="0.4 0.4 0.4"
+          <a-text value="3" align="center"
+            position="0 0 0.045"
+            scale="0.5 0.5 0.5"
             color="#ffffff">
           </a-text>
         </a-sphere>
 
       </a-entity>
 
-      <!-- TÄHTÄIN -->
+      <!-- LIIKKUVA OSOITIN -->
       <a-entity
-        cursor="fuse: true; fuseTimeout: 1000"
-        position="0 0 -1"
-        geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.018"
-        material="color: white; shader: flat"
+        cursor="rayOrigin: mouse; fuse: false"
         raycaster="objects: .hotspot; far: 100">
       </a-entity>
 
@@ -197,7 +190,6 @@
       marker.object3D.updateMatrixWorld(true);
       camera.object3D.updateMatrixWorld(true);
 
-      // Muutetaan merkin sijainti kameran paikalliseksi sijainniksi.
       const relativeMatrix = new THREE.Matrix4()
         .copy(camera.object3D.matrixWorld)
         .invert()
@@ -209,25 +201,23 @@
         content.object3D.scale
       );
 
-      // Näytetään sisältö ja pidetään se kamerassa.
       content.object3D.visible = true;
       markerFoundOnce = true;
 
       document.querySelector('#hint').textContent =
-        'Avokado ladattu! Se pysyy näkyvissä kameranäkymässä.';
+        'Avokado näkyy! Voit kääntää kameran pois merkistä.';
     });
 
     model.addEventListener('model-loaded', () => {
       document.querySelector('#hint').textContent =
-        '3D-malli ladattu! Kohdista HIRO-merkkiin.';
+        '3D-malli ladattu! Odota HIRO-merkin tunnistusta.';
     });
 
     model.addEventListener('model-error', () => {
       document.querySelector('#hint').textContent =
-        '3D-mallin lataus epäonnistui. Tarkista internetyhteys.';
+        '3D-mallin lataus epäonnistui.';
     });
   </script>
 
 </body>
 </html>
-
