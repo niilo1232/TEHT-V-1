@@ -20,7 +20,7 @@
 
     #panel {
       position: fixed;
-      z-index: 10;
+      z-index: 20;
       left: 12px;
       right: 12px;
       bottom: 14px;
@@ -44,7 +44,7 @@
 
     #hint {
       position: fixed;
-      z-index: 10;
+      z-index: 20;
       top: 12px;
       left: 12px;
       right: 12px;
@@ -56,6 +56,10 @@
       font-size: 14px;
       pointer-events: none;
     }
+
+    canvas {
+      touch-action: manipulation;
+    }
   </style>
 
   <script>
@@ -66,13 +70,21 @@
       },
 
       init: function () {
-        this.el.addEventListener('click', () => {
+        const showInfo = (event) => {
+          if (event) {
+            event.stopPropagation();
+          }
+
           document.querySelector('#info-title').textContent =
             this.data.title;
 
           document.querySelector('#info-text').textContent =
             this.data.description;
-        });
+        };
+
+        this.el.addEventListener('click', showInfo);
+
+        this.el.addEventListener('touchend', showInfo);
       }
     });
   </script>
@@ -85,7 +97,7 @@
   <div id="panel">
     <h2 id="info-title">Avokadon esittely</h2>
     <p id="info-text">
-      Tähtää valkoisella renkaalla värilliseen pisteeseen ja odota sekunti.
+      Napauta jotakin värillistä pistettä nähdäksesi lisätiedot.
     </p>
   </div>
 
@@ -102,87 +114,68 @@
       </a-asset-item>
     </a-assets>
 
-    <!-- HIRO-MERKKI JA SEN SISÄLLÄ OLEVA MALLI -->
-    <a-marker
-      id="hiro-marker"
-      preset="hiro">
+    <a-marker id="hiro-marker" preset="hiro">
 
-      <a-entity id="persistent-content">
-
-        <!-- AVOKADO -->
-        <a-entity
-          id="model"
-          gltf-model="#avocadoModel"
-          position="0 0.3 0"
-          rotation="0 0 0"
-          scale="2 2 2">
-        </a-entity>
-
-        <!-- HOTSPOT 1 -->
-        <a-sphere
-          class="hotspot"
-          position="-0.13 0.57 0.02"
-          radius="0.035"
-          material="color: #ff453a; emissive: #ff453a"
-          hotspot-info="title: Avokadon kuori; description: Avokadon kuori suojaa hedelman sisalla olevaa pehmeaa hedelmalihaa. Kuoren vari muuttuu lajikkeen ja kypsyyden mukaan.">
-
-          <a-text
-            value="1"
-            align="center"
-            position="0 0 0.045"
-            scale="0.5 0.5 0.5"
-            color="#ffffff">
-          </a-text>
-        </a-sphere>
-
-        <!-- HOTSPOT 2 -->
-        <a-sphere
-          class="hotspot"
-          position="0.13 0.57 0.02"
-          radius="0.035"
-          material="color: #34c759; emissive: #34c759"
-          hotspot-info="title: Hedelmäliha; description: Avokadon vihrea hedelmaliha sisaltaa pehmeita rasvoja, kuitua ja useita ravintoaineita.">
-
-          <a-text
-            value="2"
-            align="center"
-            position="0 0 0.045"
-            scale="0.5 0.5 0.5"
-            color="#ffffff">
-          </a-text>
-        </a-sphere>
-
-        <!-- HOTSPOT 3 -->
-        <a-sphere
-          class="hotspot"
-          position="0 0.40 0.13"
-          radius="0.035"
-          material="color: #0a84ff; emissive: #0a84ff"
-          hotspot-info="title: Kivi; description: Avokadon suuri kivi sijaitsee hedelman keskella. Se sisaltaa siemenen, josta uusi avokadokasvi voi kasvaa.">
-
-          <a-text
-            value="3"
-            align="center"
-            position="0 0 0.045"
-            scale="0.5 0.5 0.5"
-            color="#ffffff">
-          </a-text>
-        </a-sphere>
-
+      <a-entity
+        id="model"
+        gltf-model="#avocadoModel"
+        position="0 0.3 0"
+        rotation="0 0 0"
+        scale="2 2 2">
       </a-entity>
+
+      <!-- HOTSPOT 1 -->
+      <a-sphere
+        class="hotspot"
+        position="-0.13 0.57 0.02"
+        radius="0.055"
+        material="color: #ff453a; emissive: #ff453a"
+        hotspot-info="title: Avokadon kuori; description: Avokadon kuori suojaa hedelman sisalla olevaa pehmeaa hedelmalihaa. Kuoren vari muuttuu lajikkeen ja kypsyyden mukaan.">
+        <a-text
+          value="1"
+          align="center"
+          position="0 0 0.06"
+          scale="0.5 0.5 0.5"
+          color="#ffffff">
+        </a-text>
+      </a-sphere>
+
+      <!-- HOTSPOT 2 -->
+      <a-sphere
+        class="hotspot"
+        position="0.13 0.57 0.02"
+        radius="0.055"
+        material="color: #34c759; emissive: #34c759"
+        hotspot-info="title: Hedelmäliha; description: Avokadon vihrea hedelmaliha sisaltaa pehmeita rasvoja, kuitua ja useita ravintoaineita.">
+        <a-text
+          value="2"
+          align="center"
+          position="0 0 0.06"
+          scale="0.5 0.5 0.5"
+          color="#ffffff">
+        </a-text>
+      </a-sphere>
+
+      <!-- HOTSPOT 3 -->
+      <a-sphere
+        class="hotspot"
+        position="0 0.40 0.13"
+        radius="0.055"
+        material="color: #0a84ff; emissive: #0a84ff"
+        hotspot-info="title: Kivi; description: Avokadon suuri kivi sijaitsee hedelman keskella. Se sisaltaa siemenen, josta uusi avokadokasvi voi kasvaa.">
+        <a-text
+          value="3"
+          align="center"
+          position="0 0 0.06"
+          scale="0.5 0.5 0.5"
+          color="#ffffff">
+        </a-text>
+      </a-sphere>
+
     </a-marker>
 
-    <!-- VAPAA KAMERA JA OSOITIN -->
-    <a-entity camera>
-      <a-entity
-        id="gaze-cursor"
-        cursor="rayOrigin: entity; fuse: true; fuseTimeout: 1000"
-        position="0 0 -0.5"
-        geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.022"
-        material="color: white; shader: flat; side: double"
-        raycaster="objects: .hotspot; far: 100; interval: 50">
-      </a-entity>
-    </a-entity>
+    <!-- VAPAA KAMERA -->
+    <a-entity camera></a-entity>
 
   </a-scene>
 
@@ -192,26 +185,17 @@
     const hint = document.querySelector('#hint');
 
     marker.addEventListener('markerFound', () => {
-      hint.textContent =
-        'Avokado näkyy! Tähtää valkoisella renkaalla pisteisiin.';
+      hint.textContent = 'Napauta värillisiä pisteitä!';
     });
 
     marker.addEventListener('markerLost', () => {
-      hint.textContent =
-        'Etsi HIRO-merkki uudelleen.';
-    });
-
-    model.addEventListener('model-loaded', () => {
-      hint.textContent =
-        '3D-malli ladattu! Kohdista kamera HIRO-merkkiin.';
+      hint.textContent = 'Kohdista kamera uudelleen HIRO-merkkiin.';
     });
 
     model.addEventListener('model-error', () => {
-      hint.textContent =
-        '3D-mallin lataus epäonnistui.';
+      hint.textContent = '3D-mallin lataus epäonnistui.';
     });
   </script>
 
 </body>
 </html>
-
